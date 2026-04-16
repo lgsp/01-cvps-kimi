@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produit Scalaire — Première S | Application Interactive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Inconsolata:wght@400;600&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+<!-- MathJax 3 Configuration -->
+<script src="mathjax.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.min.js" id="MathJax-script" async></script>
+<link rel="stylesheet" href="styles.css">
+
+<!--
+<base target="_blank">
+-->
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="sticky-nav">
+  <div class="sticky-nav-inner">
+    <div class="sticky-nav-brand">\(\vec{u}.\vec{v}\)<span> Première</span></div>
+    <div class="sticky-nav-links">
+      <a href="#def">01 Projection</a>
+      <a href="#cosinus">02 Cosinus</a>
+      <a href="#coord">03 Coordonnées</a>
+      <a href="#normes">04 Normes</a>
+      <a href="#alkashi">05 Al-Kashi</a>
+      <a href="#thales">06 MA·MB</a>
+      <a href="#qcm">07 QCM</a>
+      <a href="#contact">08 Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Section 01 : Définition par projection -->
+<section class="section fade-in" id="def">
+  <span class="sec-num">01 — Définition fondamentale</span>
+  <h2>Le produit scalaire par projection orthogonale</h2>
+  
+  <p>Soient $A$, $B$ et $C$ trois points du plan avec $A \neq B$. On note $H$ le projeté orthogonal du point $C$ sur la droite $(AB)$.</p>
+  
+  <div class="card cyan">
+    <div class="card-label">Définition (Programme officiel)</div>
+    <p>Le <strong>produit scalaire</strong> des vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$ est le réel défini par :</p>
+    <div class="formula">$$\overrightarrow{AB} \cdot \overrightarrow{AC} = \overline{AH} \times AB$$</div>
+    <p>où $\overline{AH}$ désigne la <strong>mesure algébrique</strong> du vecteur $\overrightarrow{AH}$ sur l'axe orienté $(AB)$ (positive dans le sens de $\overrightarrow{AB}$, négative dans le sens opposé).</p>
+  </div>
+
+  <h3>Les six configurations possibles</h3>
+  <p>Selon la valeur de l'angle orienté $\theta = \left(\overrightarrow{AB}, \overrightarrow{AC}\right)$, le signe de $\overline{AH}$ change, et donc celui du produit scalaire.</p>
+
+  <div class="ctrls" style="justify-content: center;">
+    <div class="ctrl-group">
+      <label>Angle orienté $\theta$ :</label>
+      <input type="range" id="proj-slider" min="0" max="360" value="30" step="1">
+      <span class="val" id="proj-val">30°</span>
+    </div>
+    <div class="ctrl-group">
+      <label>Longueur $AB$ :</label>
+      <input type="range" id="proj-ab" min="2" max="6" value="4" step="0.5">
+      <span class="val" id="proj-ab-val">4</span>
+    </div>
+    <div class="ctrl-group">
+      <label>Longueur $AC$ :</label>
+      <input type="range" id="proj-ac" min="2" max="5" value="3" step="0.5">
+      <span class="val" id="proj-ac-val">3</span>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="canvas-proj" width="800" height="400"></canvas>
+  </div>
+
+  <div id="proj-result"></div>
+
+  <div class="config-grid">
+    <div class="config-card pos">
+      <div class="config-title">Configuration 1 — Angle aigu</div>
+      <div>$0 < \theta < \frac{\pi}{2}$<br>$\overline{AH} > 0$ → Produit scalaire <strong>positif</strong></div>
+    </div>
+    <div class="config-card zero">
+      <div class="config-title">Configuration 2 — Orthogonalité (haut)</div>
+      <div>$\theta = \frac{\pi}{2}$<br>$\overline{AH} = 0$ → Produit scalaire <strong>nul</strong></div>
+    </div>
+    <div class="config-card neg">
+      <div class="config-title">Configuration 3 — Angle obtus (haut)</div>
+      <div>$\frac{\pi}{2} < \theta < \pi$<br>$\overline{AH} < 0$ → Produit scalaire <strong>négatif</strong></div>
+    </div>
+    <div class="config-card neg">
+      <div class="config-title">Configuration 4 — Angle obtus (bas)</div>
+      <div>$\pi < \theta < \frac{3\pi}{2}$<br>$\overline{AH} < 0$ → Produit scalaire <strong>négatif</strong></div>
+    </div>
+    <div class="config-card zero">
+      <div class="config-title">Configuration 5 — Orthogonalité (bas)</div>
+      <div>$\theta = \frac{3\pi}{2}$<br>$\overline{AH} = 0$ → Produit scalaire <strong>nul</strong></div>
+    </div>
+    <div class="config-card pos">
+      <div class="config-title">Configuration 6 — Angle aigu (bas)</div>
+      <div>$\frac{3\pi}{2} < \theta < 2\pi$<br>$\overline{AH} > 0$ → Produit scalaire <strong>positif</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 02 : Lien avec le cosinus -->
+<section class="section fade-in" id="cosinus">
+  <span class="sec-num">02 — Expression trigonométrique</span>
+  <h2>Le lien avec le cosinus</h2>
+  
+  <p>En utilisant la relation trigonométrique dans le triangle rectangle $AHC$ (rectangle en $H$) :</p>
+  
+  <div class="card">
+    <div class="card-label">Relation fondamentale</div>
+    <p>Dans le triangle rectangle $AHC$ : $\cos(\theta) = \frac{AH}{AC}$ (avec $\theta$ angle géométrique aigu)</p>
+    <p>Plus généralement, pour l'angle orienté : $\overline{AH} = AC \cdot \cos(\theta)$</p>
+    <div class="formula">$$\overrightarrow{AB} \cdot \overrightarrow{AC} = AB \times AC \times \cos\left(\overrightarrow{AB}, \overrightarrow{AC}\right)$$</div>
+  </div>
+
+  <div class="ctrls" style="justify-content: center;">
+    <div class="ctrl-group">
+      <label>$\|\vec{u}\| =$</label>
+      <input type="range" id="cos-u" min="1" max="5" value="3" step="0.5">
+      <span class="val" id="cos-u-val">3</span>
+    </div>
+    <div class="ctrl-group">
+      <label>$\|\vec{v}\| =$</label>
+      <input type="range" id="cos-v" min="1" max="5" value="4" step="0.5">
+      <span class="val" id="cos-v-val">4</span>
+    </div>
+    <div class="ctrl-group">
+      <label>Angle $\theta =$</label>
+      <input type="range" id="cos-angle" min="0" max="180" value="60" step="1">
+      <span class="val" id="cos-angle-val">60°</span>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="canvas-cos" width="600" height="300"></canvas>
+  </div>
+
+  <div id="cos-result"></div>
+
+  <div class="card green">
+    <div class="card-label">Conséquence immédiate — Orthogonalité</div>
+    <div class="formula">$$\vec{u} \perp \vec{v} \iff \vec{u} \cdot \vec{v} = 0$$</div>
+    <p>En effet, $\cos(90°) = 0$ et réciproquement, si le produit scalaire est nul avec des vecteurs non nuls, alors $\cos(\theta) = 0$ donc $\theta = 90°$.</p>
+  </div>
+</section>
+
+<!-- Section 03 : Coordonnées -->
+<section class="section fade-in" id="coord">
+  <span class="sec-num">03 — Expression analytique</span>
+  <h2>Produit scalaire dans une base orthonormée</h2>
+  
+  <p>Dans une base orthonormée $(\vec{i}, \vec{j})$, si $\vec{u} = (x; y)$ et $\vec{v} = (x'; y')$ :</p>
+  
+  <div class="card cyan">
+    <div class="card-label">Formule analytique</div>
+    <div class="formula">$$\vec{u} \cdot \vec{v} = xx' + yy'$$</div>
+    <p><strong>Norme :</strong> $\|\vec{u}\|^2 = x^2 + y^2$ donc $\|\vec{u}\| = \sqrt{x^2 + y^2}$</p>
+    <p><strong>Orthogonalité :</strong> $\vec{u} \perp \vec{v} \iff xx' + yy' = 0$</p>
+  </div>
+
+  <div class="ctrls">
+    <div class="ctrl-group"><label>$x =$</label><input type="range" id="c-ux" min="-5" max="5" value="3" step="1"><span class="val" id="c-ux-val">3</span></div>
+    <div class="ctrl-group"><label>$y =$</label><input type="range" id="c-uy" min="-5" max="5" value="2" step="1"><span class="val" id="c-uy-val">2</span></div>
+    <div class="ctrl-group"><label>$x' =$</label><input type="range" id="c-vx" min="-5" max="5" value="-2" step="1"><span class="val" id="c-vx-val">-2</span></div>
+    <div class="ctrl-group"><label>$y' =$</label><input type="range" id="c-vy" min="-5" max="5" value="3" step="1"><span class="val" id="c-vy-val">3</span></div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="canvas-coord" width="600" height="400"></canvas>
+  </div>
+
+  <div id="coord-result"></div>
+</section>
+
+<!-- Section 04 : Normes -->
+<section class="section fade-in" id="normes">
+  <span class="sec-num">04 — Identités remarquables</span>
+  <h2>Développement des normes</h2>
+  
+  <div class="card orange">
+    <div class="card-label">Identités fondamentales</div>
+    <div class="formula">$$\|\vec{u} + \vec{v}\|^2 = \|\vec{u}\|^2 + 2\vec{u}\cdot\vec{v} + \|\vec{v}\|^2$$</div>
+    <div class="formula">$$\|\vec{u} - \vec{v}\|^2 = \|\vec{u}\|^2 - 2\vec{u}\cdot\vec{v} + \|\vec{v}\|^2$$</div>
+    <div class="formula">$$\vec{u}\cdot\vec{v} = \frac{1}{2}\left(\|\vec{u} + \vec{v}\|^2 - \|\vec{u}\|^2 - \|\vec{v}\|^2\right)$$</div>
+    <div class="formula">$$\vec{u}\cdot\vec{v} = \frac{1}{4}\left(\|\vec{u} + \vec{v}\|^2 - \|\vec{u} - \vec{v}\|^2\right)$$</div>
+  </div>
+
+  <div class="ctrls">
+    <div class="ctrl-group"><label>$\|\vec{u}\| =$</label><input type="range" id="n-u" min="1" max="6" value="3" step="0.5"><span class="val" id="n-u-val">3</span></div>
+    <div class="ctrl-group"><label>$\|\vec{v}\| =$</label><input type="range" id="n-v" min="1" max="6" value="4" step="0.5"><span class="val" id="n-v-val">4</span></div>
+    <div class="ctrl-group"><label>Angle $=$</label><input type="range" id="n-angle" min="0" max="180" value="60" step="1"><span class="val" id="n-angle-val">60°</span></div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="canvas-norm" width="600" height="350"></canvas>
+  </div>
+
+  <div id="norm-result"></div>
+</section>
+
+<!-- Section 05 : Al-Kashi -->
+<section class="section fade-in" id="alkashi">
+  <span class="sec-num">05 — Théorème d'Al-Kashi</span>
+  <h2>La généralisation de Pythagore</h2>
+  
+  <div class="card cyan">
+    <div class="card-label">Théorème d'Al-Kashi (Loi des cosinus)</div>
+    <p>Dans un triangle $ABC$, notant $a = BC$, $b = AC$, $c = AB$ :</p>
+    <div class="formula">$$a^2 = b^2 + c^2 - 2bc\cos(\hat{A})$$</div>
+    <p style="margin-top: 12px;">Cette formule permet de calculer un côté connaissant les deux autres et l'angle compris, ou de calculer un angle connaissant les trois côtés.</p>
+  </div>
+
+  <div class="ctrls">
+    <div class="ctrl-group"><label>$AB = c$</label><input type="range" id="ak-c" min="2" max="8" value="4" step="0.5"><span class="val" id="ak-c-val">4</span></div>
+    <div class="ctrl-group"><label>$AC = b$</label><input type="range" id="ak-b" min="2" max="8" value="5" step="0.5"><span class="val" id="ak-b-val">5</span></div>
+    <div class="ctrl-group"><label>Angle $\hat{A}$</label><input type="range" id="ak-a" min="10" max="170" value="60" step="1"><span class="val" id="ak-a-val">60°</span></div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="canvas-alkashi" width="700" height="400"></canvas>
+  </div>
+
+  <div id="alkashi-result"></div>
+
+  <div class="card">
+    <div class="card-label">Démonstration vectorielle</div>
+    <p>$\overrightarrow{BC} = \overrightarrow{AC} - \overrightarrow{AB}$</p>
+    <p>$BC^2 = \|\overrightarrow{AC} - \overrightarrow{AB}\|^2 = AC^2 + AB^2 - 2\overrightarrow{AB}\cdot\overrightarrow{AC} = b^2 + c^2 - 2bc\cos(\hat{A})$</p>
+  </div>
+</section>
+
+<!-- Section 06 : MA.MB et Cercle de Thalès -->
+<section class="section fade-in" id="thales">
+  <span class="sec-num">06 — Transformation de $\overrightarrow{MA}\cdot\overrightarrow{MB}$</span>
+  <h2>Le cercle de diamètre $[AB]$</h2>
+  
+  <div class="card yellow">
+    <div class="card-label">Théorème — Réduction du produit scalaire</div>
+    <p>Soient $A$ et $B$ deux points distincts, $I$ le milieu de $[AB]$. Pour tout point $M$ :</p>
+    <div class="formula">$$\overrightarrow{MA}\cdot\overrightarrow{MB} = MI^2 - \frac{AB^2}{4}$$</div>
+    <p style="margin-top: 12px;"><strong>Conséquence :</strong> L'ensemble des points $M$ tels que $\overrightarrow{MA}\cdot\overrightarrow{MB} = 0$ est le <strong>cercle de diamètre $[AB]$</strong>.</p>
+  </div>
+
+  <div class="ctrls" style="justify-content: center;">
+    <div class="ctrl-group">
+      <label>Longueur $AB$ :</label>
+      <input type="range" id="th-ab" min="2" max="6" value="4" step="0.5">
+      <span class="val" id="th-ab-val">4</span>
+    </div>
+    <button class="btn" onclick="toggleAnimation()">⏯ Animation</button>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="canvas-thales" width="700" height="400"></canvas>
+  </div>
+
+  <div id="thales-result"></div>
+
+  <div class="card green">
+    <div class="card-label">Preuve</div>
+    <p>$\overrightarrow{MA} = \overrightarrow{MI} + \overrightarrow{IA}$ et $\overrightarrow{MB} = \overrightarrow{MI} + \overrightarrow{IB} = \overrightarrow{MI} - \overrightarrow{IA}$</p>
+    <p>$\overrightarrow{MA}\cdot\overrightarrow{MB} = (\overrightarrow{MI} + \overrightarrow{IA})\cdot(\overrightarrow{MI} - \overrightarrow{IA}) = MI^2 - IA^2 = MI^2 - \frac{AB^2}{4}$</p>
+  </div>
+</section>
+
+<!-- Section 07 : QCM -->
+<section class="section fade-in" id="qcm">
+  <span class="sec-num">07 — Entraînement</span>
+  <h2>QCM interactif</h2>
+  
+  <div class="qcm-container">
+    <div class="qcm-header">
+      <div class="qcm-progress">Question <span id="q-num">1</span>/8</div>
+      <div class="qcm-score">Score : <span id="q-score">0</span>/8</div>
+    </div>
+    <div class="qcm-body">
+      <div class="qcm-question" id="q-text">Chargement...</div>
+      <div class="qcm-options" id="q-options"></div>
+      <div class="qcm-explanation" id="q-exp"></div>
+    </div>
+    <div class="qcm-footer">
+      <button class="btn" onclick="nextQuestion()" id="btn-next">Question suivante →</button>
+      <button class="btn" onclick="restartQCM()">↻ Recommencer</button>
+    </div>
+  </div>
+</section>
+<!-- ══════════════ 08 — CONTACT ══════════════ -->
+<section class="section fade-in" id="contact">
+  <span class="sec-num">08 — Contact &amp; Ressources</span>
+  <h2>Prendre rendez-vous</h2>
+
+  <div class="link-grid">
+    <a class="link-card" href="https://forms.gle/JEVVRr9GfTMru5mM8" target="_blank" rel="noopener">
+      <div class="lc-icon">📋</div>
+      <div class="lc-title">Formulaire</div>
+      <div class="lc-sub">Google Forms</div>
+    </a>
+    <a class="link-card" href="https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" target="_blank" rel="noopener">
+      <div class="lc-icon">👨‍👩‍👧</div>
+      <div class="lc-title">Parents — 15 min</div>
+      <div class="lc-sub">Calendly</div>
+    </a>
+  </div>
+
+  <h3>QR Codes</h3>
+  <div class="qr-row">
+    <div class="qr-item">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&color=4a9eff&bgcolor=141d2e&data=https://forms.gle/JEVVRr9GfTMru5mM8" alt="QR Formulaire">
+      <div class="qr-lbl">Formulaire</div>
+    </div>
+    <div class="qr-item">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&color=4a9eff&bgcolor=141d2e&data=https://calendly.com/didaskalosmanthanon/point-parents-presentation-de-l-outil-15-min" alt="QR Parents">
+      <div class="qr-lbl">RDV Parents</div>
+    </div>
+  </div>
+</section>
+
+
+<footer style="background: var(--bg2); border-top: 1px solid var(--line); text-align: center; padding: 40px 20px; color: var(--muted); font-family: var(--mono); font-size: 0.8rem;">
+  <p>Application interactive — Produit Scalaire — Première Spécialité Mathématiques</p>
+  <p style="margin-top: 8px; opacity: 0.7;">Conforme au programme officiel (Eduscol 2021)</p>
+</footer>
+
+<script src="utils.js"></script>
+</body>
+</html>
